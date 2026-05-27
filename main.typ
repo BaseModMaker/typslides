@@ -142,79 +142,37 @@
 
 #slide(title: "1. Situation in the domain", outlined: true)[
 
-  #cols(columns: (1fr, 1fr), gutter: 1em)[
+  #cols(columns: (1fr, 1fr), gutter: 0.55em)[
+    // show image of starting/resuming delay
+    #image("/images/IdealizedExecution.png", width: 15cm)
+  ][
+    #image("/images/RealExecution.png", width: 15cm)
+  ]
 
-    #card("Real-time systems", [
-      A result is only correct if it arrives #stress("before its deadline").
+  #cols(columns: (1fr, 0.18fr, 1fr), gutter: 0.55em)[
 
-      #v(0.35em)
+    #card("Classical preemption model", [
+      Tasks can be interrupted and resumed later.
 
-      Typical domains:
-      #v(0.2em)
-      - automotive control
-      - robotics
-      - avionics
-      - industrial automation
-      - medical devices
-    ])
+      #v(-0.25em)
 
-    #v(0.5em)
-
-    #card("Classical model", [
-      Tasks are usually described by:
-
-      #v(0.25em)
-      #align(center)[
-        #pill("execution time")
-        #h(0.15cm)
-        #pill("period")
-        #h(0.15cm)
-        #pill("deadline")
-        #h(0.15cm)
-        #pill("priority")
-      ]
-
-      #v(0.4em)
-
-      But this hides many real execution costs.
+      Preemption cost is usually modeled as a fixed overhead added to execution time.
     ], fill: gray)
 
   ][
-
-    #align(center)[
-      #text(size: 19pt, weight: "bold", fill: blue)[Ideal scheduling view]
-
-      #v(0.4em)
-
-      #stack(dir: ltr, spacing: 0.12cm)[
-        #timebox("Task A", fill: green, width: 2.0cm)
-        #timebox("Task B", fill: green, width: 2.0cm)
-        #timebox("Task C", fill: green, width: 2.0cm)
-      ]
-
-      #v(0.55em)
-      #down
-      #v(0.55em)
-
-      #text(size: 19pt, weight: "bold", fill: blue)[Real execution view]
-
-      #v(0.4em)
-
-      #stack(dir: ltr, spacing: 0.08cm)[
-        #timebox("switch", fill: yellow, width: 1.2cm)
-        #timebox("load", fill: yellow, width: 1.2cm)
-        #timebox("exec", fill: green, width: 1.4cm)
-        #timebox("interrupt", fill: red, width: 1.5cm)
-        #timebox("resume", fill: yellow, width: 1.4cm)
-        #timebox("exec", fill: green, width: 1.4cm)
-      ]
-
-      #v(0.7em)
-
-      #framed[
-        #stress("Key point:") preemption is not free.
-      ]
+    #align(center + horizon)[
+      #text(size: 38pt, weight: "bold", fill: blue)[→]
     ]
+  ][
+
+    #card("Non-resumable model", [
+      Tasks must restart from the beginning if preempted.
+
+      #v(0.25em)
+
+      Preemption cost is modeled as a separate delay with its own behavior.
+    ], fill: light-blue)
+
   ]
 ]
 
@@ -224,36 +182,23 @@
 
 #slide(title: "2. The non-resumable model", outlined: true)[
 
-  #align(center)[
-    #text(size: 22pt, weight: "bold", fill: blue)[
-      Some operations must restart if they are interrupted.
+  #cols(columns: (2fr, 1fr), gutter: 0.55em)[
+    // show image of starting/resuming delay
+    #image("/images/StartingVsResumingDelay.png", width: 15cm)
+  ][
+    #framed[
+      Some operations must restart if they are interrupted
     ]
   ]
 
-  #v(0.75em)
-
-  #align(center)[
-    #stack(dir: ltr, spacing: 0.11cm)[
-      #pill("release")
-      #arrow
-      #timebox("starting delay", fill: yellow, width: 2.3cm)
-      #timebox("execution", fill: green, width: 1.8cm)
-      #timebox("preemption", fill: red, width: 1.8cm)
-      #timebox("resuming delay", fill: yellow, width: 2.3cm)
-      #timebox("execution", fill: green, width: 1.8cm)
-      #arrow
-      #pill("finish")
-    ]
-  ]
-
-  #v(0.9em)
+  
 
   #cols(columns: (1fr, 1fr), gutter: 1em)[
 
     #card("Starting delay", [
       Paid before a task starts executing.
 
-      #v(0.25em)
+      #v(-0.25em)
 
       Examples:
       - loading task state
@@ -266,7 +211,7 @@
     #card("Resuming delay", [
       Paid when a preempted task resumes.
 
-      #v(0.25em)
+      #v(-0.25em)
 
       Examples:
       - restoring context
@@ -274,13 +219,6 @@
       - validating state
     ], fill: yellow)
 
-  ]
-
-  #v(0.8em)
-
-  #framed[
-    In this model, overhead is not just added to execution time:
-    it has its own behavior.
   ]
 ]
 
@@ -303,7 +241,7 @@
 
   ][
     #align(center + horizon)[
-      #text(size: 38pt, weight: "bold", fill: blue)[→]
+      #text(size: 48pt, weight: "bold", fill: blue)[→]
     ]
   ][
 
@@ -327,7 +265,7 @@
       radius: 13pt,
     )[
       #align(center + horizon)[
-        #text(size: 24pt, weight: "bold", fill: white)[
+        #text(size: 20pt, weight: "bold", fill: white)[
           Research gap: from theoretical model to measurable system behavior
         ]
       ]
@@ -393,21 +331,7 @@
 
 #slide(title: "5. Project plan", outlined: true)[
 
-  #align(center)[
-    #stack(dir: ltr, spacing: 0.12cm)[
-      #pill("1. Select platforms")
-      #arrow
-      #pill("2. Prototype")
-      #arrow
-      #pill("3. Run workloads")
-      #arrow
-      #pill("4. Measure")
-      #arrow
-      #pill("5. Analyze")
-    ]
-  ]
 
-  #v(0.9em)
 
   #cols(columns: (1fr, 1fr, 1fr), gutter: 0.75em)[
 
@@ -421,9 +345,7 @@
   ][
 
     #card("Workloads", [
-      - periodic tasks
       - mixed periodic/aperiodic tasks
-      - CPU-intensive tasks
       - different interruption points
       - light and heavy load
     ], fill: yellow)
@@ -433,7 +355,7 @@
     #card("Measurements", [
       - ftrace / cyclictest on Linux
       - hardware timers on RTOS
-      - GPIO + oscilloscope if needed
+      - GPIO + oscilloscope if possible
       - repeated runs under controlled conditions
     ], fill: green)
 
@@ -472,34 +394,9 @@
 
   ][
 
-    #card("Presentation requirements", [
-      - oral presentation with slides or poster
-      - strictly limited to #stress("7 minutes")
-      - recommended length: #stress("5 to 7 slides")
-      - submit through Université Virtuelle
-      - also send a copy to the advisor
-    ], fill: yellow)
-
-    #v(0.6em)
-
-    #card("Deadlines", [
-      Main session:  
-      #stress("22 May 2026, 23h59")
-
-      #v(0.35em)
-
-      August session:  
-      #stress("21 August 2026, 23h59")
-    ], fill: red)
-
-  ]
-
-  #v(0.9em)
-
-  #align(center)[
     #rect(
       width: 90%,
-      height: 1.4cm,
+      height: 5cm,
       fill: dark-blue,
       radius: 12pt,
     )[
@@ -509,5 +406,6 @@
         ]
       ]
     ]
+
   ]
 ]
